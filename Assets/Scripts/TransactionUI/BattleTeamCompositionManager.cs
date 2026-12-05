@@ -67,6 +67,7 @@ public class BattleTeamCompositionManager : MonoBehaviour
         }
 
         SoundManager soundManager = SoundManager.Instance;
+        /*
         if (soundManager != null)
         {
             while (soundManager.IsSePlaying())
@@ -74,6 +75,7 @@ public class BattleTeamCompositionManager : MonoBehaviour
                 await UniTask.Yield();
             }
         }
+        */
 
         LoadBattleScene();
     }
