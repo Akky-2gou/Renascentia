@@ -19,7 +19,10 @@ public class PauseManager : MonoBehaviour
 
     // 現在ポーズ中かどうかを保持するフラグ
     private bool isPaused = false;
-    
+
+    [SerializeField] private UnityEngine.UI.Button _menuOpenButton;
+    private StageSelectPlayer _stageSelectPlayer;
+
     /*
     // Escキーに関する処理
     [Header("UIをEscキーで消せるようにするために必要なGameObjectの注入")]
@@ -44,6 +47,27 @@ public class PauseManager : MonoBehaviour
     {
         // 最初はポーズ画面を非表示にしておく
         pauseMenuUI.SetActive(false);
+
+        _stageSelectPlayer = FindFirstObjectByType<StageSelectPlayer>();
+
+        if (_menuOpenButton == null)
+        {
+            GameObject menuOpenButtonObject = GameObject.Find("MenuOpenButton");
+            if (menuOpenButtonObject != null)
+            {
+                _menuOpenButton = menuOpenButtonObject.GetComponent<UnityEngine.UI.Button>();
+            }
+        }
+
+        SetMenuOpenButtonInteractable(_stageSelectPlayer == null || !_stageSelectPlayer.IsMoving);
+    }
+
+    public void SetMenuOpenButtonInteractable(bool interactable)
+    {
+        if (_menuOpenButton != null)
+        {
+            _menuOpenButton.interactable = interactable;
+        }
     }
 
     /*
@@ -126,6 +150,11 @@ public class PauseManager : MonoBehaviour
     // ゲームをポーズするメソッド
     public void Pause()
     {
+        if (_stageSelectPlayer != null && _stageSelectPlayer.IsMoving)
+        {
+            return;
+        }
+
         //soundManager.PlaySE(14);
         pauseMenuUI.SetActive(true);
         Time.timeScale = 0f; // 時間の流れを止める

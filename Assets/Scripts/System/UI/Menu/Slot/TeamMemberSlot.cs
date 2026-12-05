@@ -29,6 +29,8 @@ public class TeamMemberSlot : Button
     [SerializeField] private Sprite _emptySlotSprite; // 空欄のスロットの画像
     [SerializeField] private CharacterDetailDatabase _characterDetailDatabase;
 
+    [SerializeField] private WalkingCharactorSetter _walkingCharactorSetter;
+
     private static bool _loggedId0Debug = false;
 
     private void Start()
@@ -76,6 +78,8 @@ public class TeamMemberSlot : Button
 
         ClearCharacter();
         ApplyToParty();
+
+        RefreshWalkingCharacter();
     }
     
     /// <summary>
@@ -99,6 +103,8 @@ public class TeamMemberSlot : Button
 
         ShowCharacter(record);
         ApplyToParty();
+
+        RefreshWalkingCharacter();
     }
 
     // このスロットの今のキャラを、Party の同じ位置に反映する（応急措置）
@@ -246,6 +252,19 @@ public class TeamMemberSlot : Button
         else
         {
             _teamConpositionManager.SelectNotEmptyTeamMemberSlot(this);
+        }
+    }
+
+    private void RefreshWalkingCharacter()
+    {
+        if (_walkingCharactorSetter == null)
+        {
+            _walkingCharactorSetter = FindFirstObjectByType<WalkingCharactorSetter>();
+        }
+
+        if (_walkingCharactorSetter != null)
+        {
+            _walkingCharactorSetter.SetWalkingCharactor();
         }
     }
 }

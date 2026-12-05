@@ -2787,6 +2787,10 @@ PrefabInstance:
       propertyPath: playerInput
       value: 
       objectReference: {fileID: 943891173}
+    - target: {fileID: 715185319958359316, guid: d309ba1b7a5f6443bb29c0817e42a9e4, type: 3}
+      propertyPath: _menuOpenButton
+      value: 
+      objectReference: {fileID: 959445723}
     - target: {fileID: 5716580887645868396, guid: d309ba1b7a5f6443bb29c0817e42a9e4, type: 3}
       propertyPath: m_LocalPosition.x
       value: 92.93518
@@ -6842,6 +6846,10 @@ PrefabInstance:
       propertyPath: m_Navigation.m_SelectOnLeft
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 7358266448024718178, guid: 01d8bc8f864784ceabfb55d8e5716ea7, type: 3}
+      propertyPath: m_Interactable
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8577044552740730882, guid: 01d8bc8f864784ceabfb55d8e5716ea7, type: 3}
       propertyPath: m_Navigation.m_SelectOnUp
       value: 
@@ -7304,6 +7312,7 @@ MonoBehaviour:
   pivotToFootOffset: {x: -0.5, y: -4.5, z: 0}
   battleSceneName: MapToBattle
   _battleConfirm: {fileID: 189359439}
+  _pauseManager: {fileID: 0}
   _seId: 3
 --- !u!50 &943891172
 Rigidbody2D:
@@ -7773,6 +7782,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 29f94c05c2fcde444898eec27916a81f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SceneNavigator
+--- !u!114 &959445723 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5902193274455087470, guid: 01d8bc8f864784ceabfb55d8e5716ea7, type: 3}
+  m_PrefabInstance: {fileID: 717006733}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
 --- !u!43 &996685472
 Mesh:
   m_ObjectHideFlags: 0
@@ -11607,6 +11627,7 @@ MonoBehaviour:
   pivotToFootOffset: {x: 0, y: 0, z: 0}
   battleSceneName: 
   _battleConfirm: {fileID: 0}
+  _pauseManager: {fileID: 0}
   _seId: 3
 --- !u!1 &1980285097
 GameObject:

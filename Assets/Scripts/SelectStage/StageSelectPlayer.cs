@@ -28,6 +28,7 @@ public class StageSelectPlayer : MonoBehaviour
     [SerializeField] private Vector3 pivotToFootOffset = Vector3.zero;
     [SerializeField] private string battleSceneName = "MapToBattle";
     [SerializeField] private ConfirmDialogController _battleConfirm;
+    [SerializeField] private PauseManager _pauseManager;
     [SerializeField] private int _seId = 3; // 歩きSEのID
 
     private Rigidbody2D targetRb;
@@ -137,6 +138,12 @@ public class StageSelectPlayer : MonoBehaviour
     private void Start()
     {
         PlaceOnLastMapNode();
+
+        WalkingCharactorSetter walkingCharactorSetter = FindFirstObjectByType<WalkingCharactorSetter>();
+        if (walkingCharactorSetter != null)
+        {
+            walkingCharactorSetter.SetWalkingCharactor();
+        }
     }
 
     // 移動中のキャラクター位置を更新する（Updateは使わずコルーチンで実行）
@@ -548,6 +555,11 @@ public class StageSelectPlayer : MonoBehaviour
         }
 
         isMoving = true;
+        if (_pauseManager == null)
+        {
+            _pauseManager = FindFirstObjectByType<PauseManager>();
+        }
+        _pauseManager?.SetMenuOpenButtonInteractable(false);
         if (movementCoroutine != null)
         {
             StopCoroutine(movementCoroutine);
@@ -634,6 +646,11 @@ public class StageSelectPlayer : MonoBehaviour
         }
 
         isMoving = false;
+        if (_pauseManager == null)
+        {
+            _pauseManager = FindFirstObjectByType<PauseManager>();
+        }
+        _pauseManager?.SetMenuOpenButtonInteractable(true);
         pendingRouteIndices.Clear();
         // 歩行SEを止める
         SoundManager.Instance.StopLoopSe(_seId);
