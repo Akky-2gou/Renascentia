@@ -16,34 +16,84 @@ public class WalkingCharactorSetter : MonoBehaviour
     [Header("TalkableCharacterManagerの参照")]
     [SerializeField] private TalkableCharacterManager _talkableCharacterManager;
 
+    [Header("TeamMemberManagerの参照")]
+    [SerializeField] private TeamMemberManager _teamMemberManager;
+
     void Start()
     {
+        ResolveSceneReferences();
+
         // 歩くキャラクターを初期化
         SetWalkingCharactor();
+    }
+
+    private void ResolveSceneReferences()
+    {
+        if (_walkingCharactorSetupper == null)
+        {
+            _walkingCharactorSetupper = FindFirstObjectByType<WalkingCharactorSetupper>();
+        }
+
+        if (_teamMemberManager == null)
+        {
+            _teamMemberManager = FindFirstObjectByType<TeamMemberManager>();
+        }
+
+        if (_teamMemberSlots == null || _teamMemberSlots.Count == 0)
+        {
+            _teamMemberSlots = new List<TeamMemberSlot>(
+                FindObjectsByType<TeamMemberSlot>(FindObjectsSortMode.None));
+        }
     }
 
     /// <summary>
     /// 歩くキャラクターを設定する
     /// </summary>
     public void SetWalkingCharactor()
-    {   
-        // 編成されている中で最も左にいるキャラクターを歩くキャラクターとする
+    {
+        ResolveSceneReferences();
+
         int characterID = -1;
-        foreach (TeamMemberSlot slot in _teamMemberSlots) // 編成スロットを左から確認
+
+        // Party の先頭メンバーを編成の先頭キャラとして優先する
+        if (Party.Instance != null)
         {
-            // 編成されているキャラクターのIDを取得
-            characterID = slot.CharacterID;
-            
-            // 誰かが編成されている場合
-            if (characterID >= 0)
+            foreach (CharacterData member in Party.Instance.Members)
             {
-                // そのキャラクターを歩くキャラクターとし，プレイヤーの見た目を変更
-                _walkingCharactorSetupper.Setup(characterID);
-                if (_talkableCharacterManager != null)
+                if (member == null)
                 {
-                    _talkableCharacterManager.UpdateTalkableCharacters(characterID);
+                    continue;
                 }
-                return;
+
+                if (_teamMemberManager != null &&
+                    _teamMemberManager.TryGetCharacterId(member, out characterID))
+                {
+                    break;
+                }
+
+                characterID = -1;
+            }
+        }
+
+        // Party が参照できない場合は、編成スロットの左側から検索する
+        if (characterID < 0)
+        {
+            foreach (TeamMemberSlot slot in _teamMemberSlots)
+            {
+                if (slot != null && slot.CharacterID >= 0)
+                {
+                    characterID = slot.CharacterID;
+                    break;
+                }
+            }
+        }
+
+        if (characterID >= 0 && _walkingCharactorSetupper != null)
+        {
+            _walkingCharactorSetupper.Setup(characterID);
+            if (_talkableCharacterManager != null)
+            {
+                _talkableCharacterManager.UpdateTalkableCharacters(characterID);
             }
         }
     }

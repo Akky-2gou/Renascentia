@@ -138,6 +138,12 @@ public class StageSelectPlayer : MonoBehaviour
     private void Start()
     {
         PlaceOnLastMapNode();
+
+        WalkingCharactorSetter walkingCharactorSetter = FindFirstObjectByType<WalkingCharactorSetter>();
+        if (walkingCharactorSetter != null)
+        {
+            walkingCharactorSetter.SetWalkingCharactor();
+        }
     }
 
     // 移動中のキャラクター位置を更新する（Updateは使わずコルーチンで実行）
