@@ -97,25 +97,30 @@ public class ItemSlot : Button
 
     public override void OnClick()
     {
+        base.OnClick();
         Debug.Log("次のアイテムが選択されました：" + itemID);
-        /*
-        base.OnClick(); // 決定音を鳴らす
-        if (IsObtained == false)
+
+        ReadItemDetail readItemDetail = GetComponent<ReadItemDetail>();
+        if (readItemDetail == null)
         {
-            Debug.Log("未取得のアイテムです。");
+            Debug.LogError($"{name}: ReadItemDetail がアタッチされていません。");
             return;
         }
-        ImageFalse();
-        // アイテム説明用UIのボタンを表示
-        ButtonsSetTrue();
-        // 現在選択されているUI要素を記憶する
-        selectedButtonManager.SetLastSelectedButton(EventSystem.current.currentSelectedGameObject);
-        Debug.Log("ReturnSelectedButton lastSelectedButton: " + lastSelectedButton);
-        // フォーカスを強制的に「次へ」ボタンに移す
-        EventSystem.current.SetSelectedGameObject(rightButton);
-        Debug.Log("OnClick ItemSlot: " + ItemName);
-        ShowItemText();
-        */
+
+        ShowItemDetail sceneShowItemDetail = FindAnyObjectByType<ShowItemDetail>(FindObjectsInactive.Include);
+        if (sceneShowItemDetail != null)
+        {
+            _showItemDetail = sceneShowItemDetail;
+        }
+
+        if (_itemDatabase == null)
+        {
+            Debug.LogError($"{name}: CollectiveItemDatabase が設定されていません。");
+            return;
+        }
+
+        Debug.Log($"ItemSlot: itemId={itemID}, database={_itemDatabase.name}, showDetail={(_showItemDetail != null)}");
+        readItemDetail.Initialize(itemID, _itemDatabase, _showItemDetail);
     }
 
     protected override void TriggerSelectionEffects()
@@ -247,4 +252,7 @@ public class ItemSlot : Button
         ButtonsSetFalse();
     }
     */
+
+    [SerializeField] private CollectiveItemDatabase _itemDatabase;
+    [SerializeField] private ShowItemDetail _showItemDetail;
 }
