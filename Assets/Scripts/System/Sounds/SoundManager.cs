@@ -149,6 +149,60 @@ public class SoundManager : MonoBehaviour
         PlayBgmLoop(id);
     }
 
+    /// <summary>
+    /// イントロを1回再生し、終了時刻と完全一致させてループBGMを開始する。
+    /// WaitForSecondsを使わないためフレーム落ちやジッターを挟まない。
+    /// </summary>
+    public void PlayBgmSequenceOnceThenLoop(int introId, int loopId)
+    {
+        if (!TryGetEntry(_bgmTable, introId, "BGM", out SoundEntry introEntry)) return;
+        if (!TryGetEntry(_bgmTable, loopId, "BGM", out SoundEntry loopEntry)) return;
+
+        if (introId == loopId)
+        {
+            PlayBgmLoop(loopId);
+            return;
+        }
+
+        for (int i = 0; i < _bgmSources.Length; i++)
+        {
+            _bgmTweens[i]?.Kill();
+            _bgmSources[i].Stop();
+            _bgmSources[i].loop = false;
+            _bgmSources[i].time = 0f;
+            _bgmSources[i].volume = 0f;
+        }
+
+        int loopIndex = _activeBgmIndex;
+        int introIndex = 1 - loopIndex;
+
+        AudioSource introSource = _bgmSources[introIndex];
+        AudioSource loopSource = _bgmSources[loopIndex];
+
+        double startDspTime = AudioSettings.dspTime + 0.05;
+        double introEndDspTime = startDspTime + introEntry.Clip.length;
+
+        _bgmBaseVolumes[introIndex] = introEntry.Volume;
+        introSource.clip = introEntry.Clip;
+        introSource.loop = false;
+        introSource.volume = introEntry.Volume * _bgmVolume;
+        introSource.time = 0f;
+        introSource.PlayScheduled(startDspTime);
+
+        _bgmBaseVolumes[loopIndex] = loopEntry.Volume;
+        loopSource.clip = loopEntry.Clip;
+        loopSource.loop = true;
+        loopSource.volume = loopEntry.Volume * _bgmVolume;
+        loopSource.time = 0f;
+        loopSource.PlayScheduled(introEndDspTime);
+
+        _activeBgmIndex = loopIndex;
+        _currentBgmId = loopId;
+        _isCurrentBgmLoop = true;
+        _isBgmFeadeOuting = false;
+        _isBgmFeadeIning = false;
+    }
+
     /// <summary>BGMをループ再生する。今と同じBGMがループ再生中なら何もしない</summary>
     public void PlayBgmLoop(int id)
     {
@@ -207,10 +261,17 @@ public class SoundManager : MonoBehaviour
     /// <summary>BGMをフェードアウトして止める</summary>
     public void StopBgm()
     {
-        if (_currentBgmId == NO_BGM) return;
-
         if (_shoeLogs) Debug.Log("BGMを止める");
-        FadeOutBgm(_activeBgmIndex);
+
+        for (int i = 0; i < _bgmSources.Length; i++)
+        {
+            _bgmTweens[i]?.Kill();
+            _bgmSources[i].Stop();
+            _bgmSources[i].clip = null;
+            _bgmSources[i].volume = 0f;
+            _bgmSources[i].loop = false;
+        }
+
         _currentBgmId = NO_BGM;
         _isCurrentBgmLoop = true;
     }
