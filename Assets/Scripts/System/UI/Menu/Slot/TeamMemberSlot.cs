@@ -15,9 +15,6 @@ public class TeamMemberSlot : Button
     // 編成されたメンバーを管理するマネージャー
     [SerializeField] private TeamMemberManager _teamMemberManager;
 
-    [Header("応急措置: パーティの何番目のスロットか（0・1: 前衛 / 2・3: 後衛）")]
-    [SerializeField] private int _partyIndex = -1;
-
     [Header("ちびキャラを表示させたいRawImageオブジェクト")]
 	[SerializeField] private PrefabRawImageDisplay _prefabRawImageDisplay;
 
@@ -35,8 +32,6 @@ public class TeamMemberSlot : Button
 
     private void Start()
     {
-        // 応急措置: 今のパーティに入っているキャラを、このスロットに読み込む
-        LoadFromParty();
 
         // マネージャーにキャラクターIDの変更を通知
         _teamMemberManager.OnTeamMemberIdChanged(-1, _characterID);
@@ -77,7 +72,6 @@ public class TeamMemberSlot : Button
         }
 
         ClearCharacter();
-        ApplyToParty();
 
         RefreshWalkingCharacter();
     }
@@ -102,61 +96,10 @@ public class TeamMemberSlot : Button
         }
 
         ShowCharacter(record);
-        ApplyToParty();
 
         RefreshWalkingCharacter();
     }
 
-    // このスロットの今のキャラを、Party の同じ位置に反映する（応急措置）
-    private void ApplyToParty()
-    {
-        if (_partyIndex < 0)
-        {
-            Debug.LogError($"{name}: パーティの何番目のスロットか（_partyIndex）が設定されていません");
-            return;
-        }
-        if (Party.Instance == null)
-        {
-            Debug.LogError($"{name}: Party が存在しないため、編成をパーティに反映できません");
-            return;
-        }
-
-        if (_characterID == -1)
-        {
-            Party.Instance[_partyIndex] = null; // 空欄
-            return;
-        }
-
-        if (!_teamMemberManager.TryGetCharacterData(_characterID, out CharacterData data)) return; // ログは中で出る
-        Party.Instance[_partyIndex] = data;
-    }
-
-    // 今のパーティの同じ位置に入っているキャラを、このスロットのキャラIDにする（応急措置）
-    private void LoadFromParty()
-    {
-        if (_partyIndex < 0)
-        {
-            Debug.LogError($"{name}: パーティの何番目のスロットか（_partyIndex）が設定されていません");
-            return;
-        }
-        if (Party.Instance == null)
-        {
-            Debug.LogError($"{name}: Party が存在しないため、編成を読み込めません");
-            return;
-        }
-
-        CharacterData member = Party.Instance[_partyIndex];
-        if (member == null)
-        {
-            _characterID = -1; // パーティのこの位置は空欄
-            return;
-        }
-
-        if (_teamMemberManager.TryGetCharacterId(member, out int id)) // ログは中で出る
-        {
-            _characterID = id;
-        }
-    }
 
     // キャラIDから詳細データを探して、ちびキャラを表示する
     private void ShowCharacterById(int characterId)
