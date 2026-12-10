@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: -8001189612822691953}
   - component: {fileID: 5439892710797211960}
   - component: {fileID: 5605797204263411181}
+  - component: {fileID: 8494070985061176870}
   m_Layer: 5
   m_Name: ItemSlot
   m_TagString: Untagged
@@ -145,4 +146,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d9eac19647f7b43a999bc106da7906c3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _clickSeId: 1
   itemID: 1
+  _itemDatabase: {fileID: 11400000, guid: 51fd6cdaa613048f4b8affc50be828ff, type: 2}
+  _showItemDetail: {fileID: 9173305745690503159, guid: 3e83f34b01f824e46a74f9fe05b06822, type: 3}
+--- !u!114 &8494070985061176870
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3184763087512871872}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a667d546e8a7d4fb18c73e379ac9b8d3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ReadItemDetail
+  _itemId: -1
+  _itemDatabase: {fileID: 11400000, guid: 51fd6cdaa613048f4b8affc50be828ff, type: 2}
+  _showItemDetail: {fileID: 9173305745690503159, guid: 3e83f34b01f824e46a74f9fe05b06822, type: 3}
+  _gameProgress: {fileID: 0}

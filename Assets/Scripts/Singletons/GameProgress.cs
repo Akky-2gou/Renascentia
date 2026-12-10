@@ -14,6 +14,8 @@ public class GameProgress : MonoBehaviour
     [SerializeField] private List<int> _testUnlockedCharacterIds = new List<int>(); // テスト用: Inspectorで自由に設定する解放キャラID
     [SerializeField] private bool _replaceOnApply = true; // trueなら反映時に既存の解放キャラを置き換える
     [SerializeField] private bool _applyTestUnlockedOnAwake = false; // trueなら起動時に_testUnlockedCharacterIdsを自動反映する
+    [SerializeField] private List<int> _testCollectedItemIds = new List<int>(); // テスト用: Inspectorで自由に設定する取得アイテムID
+    [SerializeField] private bool _applyTestCollectedItemsOnAwake = false; // trueなら起動時に_testCollectedItemIdsを自動反映する
     [SerializeField] private MapId _lastMapId;
     [SerializeField] private CharacterUnlockTable _characterUnlockTable; // 進行度に応じて解放するキャラの対応表
     private List<int> _unlockedCharacterIds = new List<int>();
@@ -144,6 +146,30 @@ public class GameProgress : MonoBehaviour
         _collectedItemIds.Clear();
     }
 
+    public void SetCollectedItems(IEnumerable<int> itemIds, bool replaceExisting = true)
+    {
+        if (replaceExisting)
+        {
+            _collectedItemIds.Clear();
+        }
+
+        if (itemIds == null)
+        {
+            return;
+        }
+
+        foreach (int itemId in itemIds)
+        {
+            if (itemId < 0)
+            {
+                Debug.LogWarning($"無効なアイテムIDをスキップしました: {itemId}");
+                continue;
+            }
+
+            AddCollectedItem(itemId);
+        }
+    }
+
     private void Awake()
     {
         if (Instance == null)
@@ -153,6 +179,7 @@ public class GameProgress : MonoBehaviour
 
             // テストIDが1件でも入っていれば、起動時に自動反映する
             TryAutoApplyTestUnlockedCharacters();
+            TryAutoApplyTestCollectedItems();
         }
         else
         {
@@ -162,6 +189,14 @@ public class GameProgress : MonoBehaviour
                 Instance.SetUnlockedCharacters(_testUnlockedCharacterIds, true);
                 string inherited = string.Join(", ", Instance._unlockedCharacterIds);
                 Debug.Log($"GameProgress重複検出: テスト解放IDを既存Instanceへ引き継ぎました。IDs: [{inherited}]");
+            }
+
+            // 既存Instanceの収集アイテムIDリストが空で、後から生成された方にテストIDが入っている場合は引き継ぐ
+            if (Instance._collectedItemIds.Count == 0 && _testCollectedItemIds != null && _testCollectedItemIds.Count > 0)
+            {
+                Instance.SetCollectedItems(_testCollectedItemIds, true);
+                string inherited = string.Join(", ", Instance._collectedItemIds);
+                Debug.Log($"GameProgress重複検出: テスト取得アイテムIDを既存Instanceへ引き継ぎました。IDs: [{inherited}]");
             }
 
             Destroy(gameObject);
@@ -179,6 +214,19 @@ public class GameProgress : MonoBehaviour
         SetUnlockedCharacters(_testUnlockedCharacterIds, _replaceOnApply);
         string unlocked = _unlockedCharacterIds.Count > 0 ? string.Join(", ", _unlockedCharacterIds) : "なし";
         Debug.Log($"GameProgress起動時反映: 解放キャラ数: {_unlockedCharacterIds.Count} / IDs: [{unlocked}]");
+    }
+
+    private void TryAutoApplyTestCollectedItems()
+    {
+        bool hasTestIds = _testCollectedItemIds != null && _testCollectedItemIds.Count > 0;
+        if (!_applyTestCollectedItemsOnAwake && !hasTestIds)
+        {
+            return;
+        }
+
+        SetCollectedItems(_testCollectedItemIds, _replaceOnApply);
+        string collected = _collectedItemIds.Count > 0 ? string.Join(", ", _collectedItemIds) : "なし";
+        Debug.Log($"GameProgress起動時反映: 取得アイテム数: {_collectedItemIds.Count} / IDs: [{collected}]");
     }
     // テスト用Inspectorのコンテキストメニューから実行可能
     [ContextMenu("Test/Unlock Characters 1 to 15")]
@@ -204,5 +252,20 @@ public class GameProgress : MonoBehaviour
     {
         ResetUnlockedCharacters();
         Debug.Log("テスト: 解放キャラクターをクリアしました。");
+    }
+
+    [ContextMenu("Test/Apply Collected Items From Inspector")]
+    public void ApplyTestCollectedItemsFromInspector()
+    {
+        SetCollectedItems(_testCollectedItemIds, _replaceOnApply);
+        string collected = _collectedItemIds.Count > 0 ? string.Join(", ", _collectedItemIds) : "なし";
+        Debug.Log($"テスト: Inspector取得アイテムを反映しました。取得数: {_collectedItemIds.Count} / IDs: [{collected}]");
+    }
+
+    [ContextMenu("Test/Clear Collected Items")]
+    public void ClearCollectedItemsForTest()
+    {
+        ResetCollectedItems();
+        Debug.Log("テスト: 取得アイテムをクリアしました。");
     }
 }
