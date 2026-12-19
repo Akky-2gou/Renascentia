@@ -153,11 +153,11 @@ MonoBehaviour:
   _characterID: -1
   _teamConpositionManager: {fileID: 0}
   _teamMemberManager: {fileID: 0}
-  _partyIndex: -1
   _prefabRawImageDisplay: {fileID: 2703794555389789104}
   _slotImage: {fileID: -8001189612822691953}
   _emptySlotSprite: {fileID: -3490251167517380733, guid: 3473a8f44937641518281b2ce7094278, type: 3}
   _characterDetailDatabase: {fileID: 11400000, guid: 4001972f4e22d4d599dfd9e1a9c5b7e4, type: 2}
+  _walkingCharactorSetter: {fileID: 0}
 --- !u!60 &256529360821274381
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -233,6 +233,7 @@ GameObject:
   - component: {fileID: 5611997620409224828}
   - component: {fileID: 2759039842522738972}
   - component: {fileID: 2703794555389789104}
+  - component: {fileID: 1411547848136722526}
   m_Layer: 5
   m_Name: Live2DImage
   m_TagString: Untagged
@@ -311,6 +312,29 @@ MonoBehaviour:
   _targetOffsetPos: {x: 0, y: 0, z: 1}
   _targetScale: {x: 1, y: 1, z: 1}
   _renderTextureSize: 1024
+--- !u!223 &1411547848136722526
+Canvas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7147889365758529811}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_RenderMode: 2
+  m_Camera: {fileID: 0}
+  m_PlaneDistance: 100
+  m_PixelPerfect: 0
+  m_ReceivesEvents: 1
+  m_OverrideSorting: 1
+  m_OverridePixelPerfect: 0
+  m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
+  m_AdditionalShaderChannelsFlag: 0
+  m_UpdateRectTransformForStandalone: 0
+  m_SortingLayerID: 0
+  m_SortingOrder: 1
+  m_TargetDisplay: 0
 --- !u!1 &8754319641605436697
 GameObject:
   m_ObjectHideFlags: 0
