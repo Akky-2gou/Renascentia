@@ -41,6 +41,9 @@ public class CharacterStatus : MonoBehaviour, IPointerClickHandler, IPointerEnte
 
     Animator _animator; // キャラクターのアニメーターコントローラー
 
+    GameObject[] _selfAndChildren = null; // 自身を含めた子オブジェクトの配列（Initialize関数で初期化）
+    int[] _originalLayerIndex = null; // 自身を含めた子オブジェクトの変更前のレイヤーインデックスの配列（Initialize関数で初期化）
+
     float time = 0;
 
     // マウスクリックされたことを外部に知らせるイベント
@@ -57,6 +60,9 @@ public class CharacterStatus : MonoBehaviour, IPointerClickHandler, IPointerEnte
     [Header("死亡演出")]
     [SerializeField, Min(0f)] private float _deathFadeSeconds = 0.8f;       // フェードして消えるまでの秒数
     [SerializeField, Min(0.1f)] private float _deathAnimationTimeout = 5f;  // 死亡アニメーションを待つ最大秒数（保険）
+
+    [Header("OuterGlow用のレイヤーを管理するスクリプタブルオブジェクト")]
+    [SerializeField] private Layer _layerForOuterGlow;
 
     void Awake()
     {
@@ -124,6 +130,13 @@ public class CharacterStatus : MonoBehaviour, IPointerClickHandler, IPointerEnte
         _data = characterData;
 
         _animator = GetComponentInChildren<Animator>(); // 自分を先に探し、なければ子オブジェクトから探す
+        
+        // 自身を含めた子オブジェクトの配列を取得（非アクティブオブジェクトを含む，ターゲットを除く）
+        Transform[] selfAndChildrenTransform = GetComponentsInChildren<Transform>(true);
+        _selfAndChildren = Array.ConvertAll(Array.FindAll(selfAndChildrenTransform, t => t.gameObject != _targetMarkRoot), t => t.gameObject);
+
+        // 自身を含めた子オブジェクトの変更前のレイヤーインデックスの配列を取得
+        _originalLayerIndex = Array.ConvertAll(_selfAndChildren, t => t.layer);
     }
 
     public int Hp
@@ -513,5 +526,54 @@ public class CharacterStatus : MonoBehaviour, IPointerClickHandler, IPointerEnte
         if (_battleUnitType == BattleUnitType.EndPoint) return;
         _targetMarkRoot.SetActive(false);
         _hpBar?.SetTargeted(false);
+    }
+
+    // ====================================================
+    // 光るエフェクト（OuterGlow）に関する処理
+    // ====================================================
+
+    /// <summary>
+    /// 光るエフェクトを有効にする
+    /// </summary>
+    public void EnableOuterGlow()
+    {
+        if (_layerForOuterGlow == null)
+        {
+            Debug.LogError($"{name}: LayerList が設定されていないため，OuterGlow を有効にできません");
+            return;
+        }
+
+        if (_selfAndChildren == null)
+        {
+            Debug.LogError($"{name}: _selfAndChildren が設定されていないため，OuterGlow を有効にできません");
+            return;
+        }
+
+        // OuterGlow用のレイヤーに変更
+        foreach (GameObject t in _selfAndChildren) t.layer = _layerForOuterGlow.LayerIndex;
+    }
+
+    /// <summary>
+    /// 光るエフェクトを無効にする
+    /// </summary>
+    public void DisableOuterGlow()
+    {
+        if (_selfAndChildren == null)
+        {
+            Debug.LogError($"{name}: _selfAndChildren が設定されていないため，OuterGlow を有効にできません");
+            return;
+        }
+
+        if (_originalLayerIndex == null)
+        {
+            Debug.LogError($"{name}: _originalLayerIndex が設定されていないため，OuterGlow を無効にできません");
+            return;
+        }
+
+        // 通常時のレイヤーに変更
+        for (int i = 0; i < _selfAndChildren.Length; i++)
+        {
+            _selfAndChildren[i].layer = _originalLayerIndex[i];
+        }
     }
 }

@@ -906,6 +906,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharacterStatus
   _targetMarkRoot: {fileID: 5042906214028312644}
+  _deathFadeSeconds: 0.8
+  _deathAnimationTimeout: 5
+  _layerForOuterGlow: {fileID: 11400000, guid: 00c88ae400c6f46a5a9a83793bf9f74b, type: 2}
 --- !u!95 &2988415521208196617
 Animator:
   serializedVersion: 7

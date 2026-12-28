@@ -128,7 +128,7 @@ MonoBehaviour:
   ColorBlendType: 0
   AlphaBlendType: 0
   DrawObjectType: 0
-  _offsetScale: {x: -4.36994, y: 0.41579, z: 3, w: 3}
+  _offsetScale: {x: 0, y: 0, z: 3, w: 3}
   _quaternion: {x: -0, y: -0, z: -0, w: 1}
   _zOffset: -0.00057
 --- !u!33 &8943288401329049356
@@ -266,7 +266,7 @@ MonoBehaviour:
   ColorBlendType: 0
   AlphaBlendType: 0
   DrawObjectType: 0
-  _offsetScale: {x: -4.36994, y: 0.41579, z: 3, w: 3}
+  _offsetScale: {x: 0, y: 0, z: 3, w: 3}
   _quaternion: {x: -0, y: -0, z: -0, w: 1}
   _zOffset: -0.00065999996
 --- !u!33 &2214681187335775977
@@ -619,7 +619,7 @@ MonoBehaviour:
   ColorBlendType: 0
   AlphaBlendType: 0
   DrawObjectType: 0
-  _offsetScale: {x: -4.36994, y: 0.41579, z: 3, w: 3}
+  _offsetScale: {x: 0, y: 0, z: 3, w: 3}
   _quaternion: {x: -0, y: -0, z: -0, w: 1}
   _zOffset: -0.00027000002
 --- !u!33 &4539716532705654143
@@ -757,7 +757,7 @@ MonoBehaviour:
   ColorBlendType: 0
   AlphaBlendType: 0
   DrawObjectType: 0
-  _offsetScale: {x: -4.36994, y: 0.41579, z: 3, w: 3}
+  _offsetScale: {x: 0, y: 0, z: 3, w: 3}
   _quaternion: {x: -0, y: -0, z: -0, w: 1}
   _zOffset: -0.00059999997
 --- !u!33 &8656140458089739924
@@ -895,7 +895,7 @@ MonoBehaviour:
   ColorBlendType: 0
   AlphaBlendType: 0
   DrawObjectType: 0
-  _offsetScale: {x: -4.36994, y: 0.41579, z: 3, w: 3}
+  _offsetScale: {x: 0, y: 0, z: 3, w: 3}
   _quaternion: {x: -0, y: -0, z: -0, w: 1}
   _zOffset: -0.00012
 --- !u!33 &915444871061585628
@@ -1033,7 +1033,7 @@ MonoBehaviour:
   ColorBlendType: 0
   AlphaBlendType: 0
   DrawObjectType: 0
-  _offsetScale: {x: -4.36994, y: 0.41579, z: 3, w: 3}
+  _offsetScale: {x: 0, y: 0, z: 3, w: 3}
   _quaternion: {x: -0, y: -0, z: -0, w: 1}
   _zOffset: -0.00003
 --- !u!33 &9070632605858603752
@@ -1171,7 +1171,7 @@ MonoBehaviour:
   ColorBlendType: 0
   AlphaBlendType: 0
   DrawObjectType: 0
-  _offsetScale: {x: -4.36994, y: 0.41579, z: 3, w: 3}
+  _offsetScale: {x: 0, y: 0, z: 3, w: 3}
   _quaternion: {x: -0, y: -0, z: -0, w: 1}
   _zOffset: -0.00063
 --- !u!33 &978355872493320063
@@ -1309,7 +1309,7 @@ MonoBehaviour:
   ColorBlendType: 0
   AlphaBlendType: 0
   DrawObjectType: 0
-  _offsetScale: {x: -4.36994, y: 0.41579, z: 3, w: 3}
+  _offsetScale: {x: 0, y: 0, z: 3, w: 3}
   _quaternion: {x: -0, y: -0, z: -0, w: 1}
   _zOffset: -0.00048
 --- !u!33 &6653066504371524315
@@ -1447,7 +1447,7 @@ MonoBehaviour:
   ColorBlendType: 0
   AlphaBlendType: 0
   DrawObjectType: 0
-  _offsetScale: {x: -4.36994, y: 0.41579, z: 3, w: 3}
+  _offsetScale: {x: 0, y: 0, z: 3, w: 3}
   _quaternion: {x: -0, y: -0, z: -0, w: 1}
   _zOffset: -0.00032999998
 --- !u!33 &3025119436862585948
@@ -1585,7 +1585,7 @@ MonoBehaviour:
   ColorBlendType: 0
   AlphaBlendType: 0
   DrawObjectType: 0
-  _offsetScale: {x: -4.36994, y: 0.41579, z: 3, w: 3}
+  _offsetScale: {x: 0, y: 0, z: 3, w: 3}
   _quaternion: {x: -0, y: -0, z: -0, w: 1}
   _zOffset: -0.00039
 --- !u!33 &8284412502883891167
@@ -1723,7 +1723,7 @@ MonoBehaviour:
   ColorBlendType: 0
   AlphaBlendType: 0
   DrawObjectType: 0
-  _offsetScale: {x: -4.36994, y: 0.41579, z: 3, w: 3}
+  _offsetScale: {x: 0, y: 0, z: 3, w: 3}
   _quaternion: {x: -0, y: -0, z: -0, w: 1}
   _zOffset: -0.00020999998
 --- !u!33 &3449905146493156305
@@ -1981,6 +1981,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharacterStatus
   _targetMarkRoot: {fileID: 7935739949635380956}
+  _deathFadeSeconds: 0.8
+  _deathAnimationTimeout: 5
+  _layerForOuterGlow: {fileID: 11400000, guid: 00c88ae400c6f46a5a9a83793bf9f74b, type: 2}
 --- !u!61 &9155067761860391575
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -2441,7 +2444,7 @@ MonoBehaviour:
   ColorBlendType: 0
   AlphaBlendType: 0
   DrawObjectType: 0
-  _offsetScale: {x: -4.36994, y: 0.41579, z: 3, w: 3}
+  _offsetScale: {x: 0, y: 0, z: 3, w: 3}
   _quaternion: {x: -0, y: -0, z: -0, w: 1}
   _zOffset: -0.00074999995
 --- !u!33 &2933580646267016622
@@ -2642,7 +2645,7 @@ MonoBehaviour:
   ColorBlendType: 0
   AlphaBlendType: 0
   DrawObjectType: 0
-  _offsetScale: {x: -4.36994, y: 0.41579, z: 3, w: 3}
+  _offsetScale: {x: 0, y: 0, z: 3, w: 3}
   _quaternion: {x: -0, y: -0, z: -0, w: 1}
   _zOffset: -0.00024
 --- !u!33 &2508093233255192672
@@ -2780,7 +2783,7 @@ MonoBehaviour:
   ColorBlendType: 0
   AlphaBlendType: 0
   DrawObjectType: 0
-  _offsetScale: {x: -4.36994, y: 0.41579, z: 3, w: 3}
+  _offsetScale: {x: 0, y: 0, z: 3, w: 3}
   _quaternion: {x: -0, y: -0, z: -0, w: 1}
   _zOffset: 0
 --- !u!33 &3247281594000269958
@@ -3328,7 +3331,7 @@ MonoBehaviour:
   ColorBlendType: 0
   AlphaBlendType: 0
   DrawObjectType: 0
-  _offsetScale: {x: -4.36994, y: 0.41579, z: 3, w: 3}
+  _offsetScale: {x: 0, y: 0, z: 3, w: 3}
   _quaternion: {x: -0, y: -0, z: -0, w: 1}
   _zOffset: -0.00054000004
 --- !u!33 &3691771287287174886
@@ -3752,7 +3755,7 @@ MonoBehaviour:
   ColorBlendType: 0
   AlphaBlendType: 0
   DrawObjectType: 0
-  _offsetScale: {x: -4.36994, y: 0.41579, z: 3, w: 3}
+  _offsetScale: {x: 0, y: 0, z: 3, w: 3}
   _quaternion: {x: -0, y: -0, z: -0, w: 1}
   _zOffset: -0.00051
 --- !u!33 &8409513777700110284
@@ -3891,7 +3894,7 @@ MonoBehaviour:
   ColorBlendType: 0
   AlphaBlendType: 0
   DrawObjectType: 0
-  _offsetScale: {x: -4.36994, y: 0.41579, z: 3, w: 3}
+  _offsetScale: {x: 0, y: 0, z: 3, w: 3}
   _quaternion: {x: -0, y: -0, z: -0, w: 1}
   _zOffset: -0.00041999997
 --- !u!33 &5016788364556996473
@@ -4167,7 +4170,7 @@ MonoBehaviour:
   ColorBlendType: 0
   AlphaBlendType: 0
   DrawObjectType: 0
-  _offsetScale: {x: -4.36994, y: 0.41579, z: 3, w: 3}
+  _offsetScale: {x: 0, y: 0, z: 3, w: 3}
   _quaternion: {x: -0, y: -0, z: -0, w: 1}
   _zOffset: -0.00009
 --- !u!33 &3438637718046051464
@@ -4431,7 +4434,7 @@ MonoBehaviour:
   ColorBlendType: 0
   AlphaBlendType: 0
   DrawObjectType: 0
-  _offsetScale: {x: -4.36994, y: 0.41579, z: 3, w: 3}
+  _offsetScale: {x: 0, y: 0, z: 3, w: 3}
   _quaternion: {x: -0, y: -0, z: -0, w: 1}
   _zOffset: -0.00045
 --- !u!33 &2847150255405164618
@@ -4569,7 +4572,7 @@ MonoBehaviour:
   ColorBlendType: 0
   AlphaBlendType: 0
   DrawObjectType: 0
-  _offsetScale: {x: -4.36994, y: 0.41579, z: 3, w: 3}
+  _offsetScale: {x: 0, y: 0, z: 3, w: 3}
   _quaternion: {x: -0, y: -0, z: -0, w: 1}
   _zOffset: -0.00083999994
 --- !u!33 &4191425344764612562
@@ -4863,7 +4866,7 @@ MonoBehaviour:
   ColorBlendType: 0
   AlphaBlendType: 0
   DrawObjectType: 0
-  _offsetScale: {x: -4.36994, y: 0.41579, z: 3, w: 3}
+  _offsetScale: {x: 0, y: 0, z: 3, w: 3}
   _quaternion: {x: -0, y: -0, z: -0, w: 1}
   _zOffset: -0.00006
 --- !u!33 &1207022609412965701
@@ -5001,7 +5004,7 @@ MonoBehaviour:
   ColorBlendType: 0
   AlphaBlendType: 0
   DrawObjectType: 0
-  _offsetScale: {x: -4.36994, y: 0.41579, z: 3, w: 3}
+  _offsetScale: {x: 0, y: 0, z: 3, w: 3}
   _quaternion: {x: -0, y: -0, z: -0, w: 1}
   _zOffset: -0.00014999999
 --- !u!33 &8735215765945604229
@@ -5139,7 +5142,7 @@ MonoBehaviour:
   ColorBlendType: 0
   AlphaBlendType: 0
   DrawObjectType: 0
-  _offsetScale: {x: -4.36994, y: 0.41579, z: 3, w: 3}
+  _offsetScale: {x: 0, y: 0, z: 3, w: 3}
   _quaternion: {x: -0, y: -0, z: -0, w: 1}
   _zOffset: -0.00078
 --- !u!33 &7302356257681379958
@@ -5277,7 +5280,7 @@ MonoBehaviour:
   ColorBlendType: 0
   AlphaBlendType: 0
   DrawObjectType: 0
-  _offsetScale: {x: -4.36994, y: 0.41579, z: 3, w: 3}
+  _offsetScale: {x: 0, y: 0, z: 3, w: 3}
   _quaternion: {x: -0, y: -0, z: -0, w: 1}
   _zOffset: -0.00072
 --- !u!33 &8633353321680028735
@@ -5604,7 +5607,7 @@ MonoBehaviour:
   ColorBlendType: 0
   AlphaBlendType: 0
   DrawObjectType: 0
-  _offsetScale: {x: -4.36994, y: 0.41579, z: 3, w: 3}
+  _offsetScale: {x: 0, y: 0, z: 3, w: 3}
   _quaternion: {x: -0, y: -0, z: -0, w: 1}
   _zOffset: -0.00036
 --- !u!33 &8874879818843352093
@@ -5742,7 +5745,7 @@ MonoBehaviour:
   ColorBlendType: 0
   AlphaBlendType: 0
   DrawObjectType: 0
-  _offsetScale: {x: -4.36994, y: 0.41579, z: 3, w: 3}
+  _offsetScale: {x: 0, y: 0, z: 3, w: 3}
   _quaternion: {x: -0, y: -0, z: -0, w: 1}
   _zOffset: -0.00081
 --- !u!33 &553194418029495497
@@ -6109,7 +6112,7 @@ MonoBehaviour:
   ColorBlendType: 0
   AlphaBlendType: 0
   DrawObjectType: 0
-  _offsetScale: {x: -4.36994, y: 0.41579, z: 3, w: 3}
+  _offsetScale: {x: 0, y: 0, z: 3, w: 3}
   _quaternion: {x: -0, y: -0, z: -0, w: 1}
   _zOffset: -0.00018
 --- !u!33 &3741735594499161446

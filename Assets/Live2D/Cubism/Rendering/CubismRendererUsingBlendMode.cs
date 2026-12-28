@@ -5,6 +5,10 @@
  * that can be found at https://www.live2d.com/eula/live2d-open-software-license-agreement_en.html.
  */
 
+/*
+ *  Outer Glow の対象となるオブジェクトのみを描くテクスチャにも描画できるように改造（あっきー２号）
+ */
+
 
 using Live2D.Cubism.Core;
 using Live2D.Cubism.Rendering.URP;
@@ -296,7 +300,7 @@ namespace Live2D.Cubism.Rendering
         /// </summary>
         /// <param name="buffer">Command buffer to record draw commands.</param>
         /// <param name="passData">Pass data containing render controllers and camera data.</param>
-        public void DrawObject(CommandBuffer buffer, CubismRenderPassFeature.CubismRenderPass.PassData passData)//, RenderTexture frameBuffer)
+        public void DrawObject(CommandBuffer buffer, CubismRenderPassFeature.CubismRenderPass.PassData passData, bool isOuterGlowObj = false)//, RenderTexture frameBuffer)
         {
             if (!MeshRenderer)
             {
@@ -311,7 +315,7 @@ namespace Live2D.Cubism.Rendering
                     break;
                 case CubismModelTypes.DrawObjectType.Drawable:
                     // Draw a drawable.
-                    DrawDrawable(buffer, passData);
+                    DrawDrawable(buffer, passData, isOuterGlowObj);
                     break;
             }
         }
@@ -680,7 +684,7 @@ namespace Live2D.Cubism.Rendering
         /// </summary>
         /// <param name="buffer">Command buffer to record draw commands.</param>
         /// <param name="passData">Pass data containing render controllers and camera data.</param>
-        private void DrawDrawable(CommandBuffer buffer, CubismRenderPassFeature.CubismRenderPass.PassData passData)
+        private void DrawDrawable(CommandBuffer buffer, CubismRenderPassFeature.CubismRenderPass.PassData passData, bool isOuterGlowObj = false)
         {
             if (!RenderController)
             {
@@ -728,6 +732,15 @@ namespace Live2D.Cubism.Rendering
                 // Draw the mesh with the material.
                 buffer.DrawMesh(Mesh, Matrix4x4.identity, DrawMaterial ?? Material, 0, 0, PropertyBlock);
 
+                // Outer Glow の対象となるオブジェクトの場合
+                if (isOuterGlowObj)
+                {
+                    // Outer Glow の対象となるオブジェクトを描くテクスチャをレンダーターゲットにする
+                    buffer.SetRenderTarget(passData.OuterGlowObjTextureHandle);
+                    // Outer Glow の対象となるオブジェクトを描画
+                    buffer.DrawMesh(Mesh, Matrix4x4.identity, DrawMaterial ?? Material, 0, 0, PropertyBlock);
+                }
+
                 return;
             }
 
@@ -739,6 +752,15 @@ namespace Live2D.Cubism.Rendering
 
             // Draw the mesh with the material.
             buffer.DrawMesh(Mesh, Matrix4x4.identity, DrawMaterial ?? Material, 0, 0, PropertyBlock);
+
+            // Outer Glow の対象となるオブジェクトの場合
+            if (isOuterGlowObj)
+            {
+                // Outer Glow の対象となるオブジェクトを描くテクスチャをレンダーターゲットにする
+                buffer.SetRenderTarget(passData.OuterGlowObjTextureHandle);
+                // Outer Glow の対象となるオブジェクトを描画
+                buffer.DrawMesh(Mesh, Matrix4x4.identity, DrawMaterial ?? Material, 0, 0, PropertyBlock);
+            }
         }
 
         /// <summary>

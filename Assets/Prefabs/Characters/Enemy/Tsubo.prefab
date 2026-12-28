@@ -194,6 +194,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharacterStatus
   _targetMarkRoot: {fileID: 6696497559152519612}
+  _deathFadeSeconds: 0.8
+  _deathAnimationTimeout: 5
+  _layerForOuterGlow: {fileID: 11400000, guid: 00c88ae400c6f46a5a9a83793bf9f74b, type: 2}
 --- !u!95 &6933369623432921425
 Animator:
   serializedVersion: 7
@@ -277,6 +280,7 @@ MonoBehaviour:
   _cubismRenderers: []
   _rightTexture: {fileID: 0}
   _leftTexture: {fileID: 0}
+  _initialDirection: 2
 --- !u!114 &4476619182199044808
 MonoBehaviour:
   m_ObjectHideFlags: 0

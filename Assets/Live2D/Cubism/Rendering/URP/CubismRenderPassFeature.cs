@@ -5,6 +5,10 @@
  * that can be found at https://www.live2d.com/eula/live2d-open-software-license-agreement_en.html.
  */
 
+/*
+ *  Outer Glow の対象となるキャラクターのみの画像も描画できるように改造（あっきー２号）
+ */
+
 
 using Live2D.Cubism.Core;
 using Live2D.Cubism.Rendering.URP.RenderingInterceptor;
@@ -82,6 +86,9 @@ namespace Live2D.Cubism.Rendering.URP
     /// </summary>
     public class CubismRenderPassFeature : ScriptableRendererFeature
     {
+        [Header("Outer Glow用のLayer")]
+        [SerializeField] private Layer _outerGlowLayer;
+
         /// <summary>
         /// Greater than or equal to comparison value on Z Test.
         /// </summary>
@@ -96,7 +103,10 @@ namespace Live2D.Cubism.Rendering.URP
         /// Scriptable render pass for rendering Cubism models.
         /// </summary>
         public class CubismRenderPass : ScriptableRenderPass
-        {
+        {   
+            // Outer Glow用のLayerのインデックス
+            private int _outerGlowLayerIndex = -1;
+
             /// <summary>
             /// Structure that groups renderers by their sorting index.
             /// </summary>
@@ -188,6 +198,21 @@ namespace Live2D.Cubism.Rendering.URP
                 /// Texture handle for temporary rendering operations.
                 /// </summary>
                 public TextureHandle CommonTemporaryTextureHandle;
+
+                /// <summary>
+                /// Outer Glow の対象となるオブジェクトのみを描画するためのテクスチャ（あっきー２号作成）
+                /// </summary>
+                public TextureHandle OuterGlowObjTextureHandle;
+
+                /// <summary>
+                /// Outer Glow の対象となるレイヤーのインデックス（あっきー２号作成）
+                /// </summary>
+                public int OuterGlowLayerIndex;
+            }
+
+            public CubismRenderPass(int outerGlowLayerIndex = -1)
+            {
+                _outerGlowLayerIndex = outerGlowLayerIndex;
             }
 
             /// <summary>
@@ -644,7 +669,8 @@ namespace Live2D.Cubism.Rendering.URP
                         CubismRenderingInterceptorsManager.GetInstance().OnPreRendering(args);
 
                         // Draw the object.
-                        renderer.DrawObject(commandBuffer, data);
+                        // Outer Glow用のLayerに属するオブジェクトの場合，マスクも描画
+                        renderer.DrawObject(commandBuffer, data, isOuterGlowObj: renderer.gameObject.layer == data.OuterGlowLayerIndex);
 
                         // Post-rendering event.
                         CubismRenderingInterceptorsManager.GetInstance().OnPostRendering(args);
@@ -740,6 +766,10 @@ namespace Live2D.Cubism.Rendering.URP
                 // Sort the renderers by their sorting order.
                 SortingRendererGroups(data);
 
+                // Outer Glow の対象となるオブジェクトを描くテクスチャの初期化
+                _commandBuffer.SetRenderTarget(data.OuterGlowObjTextureHandle);
+                _commandBuffer.ClearRenderTarget(false, true, Color.clear);
+
                 // Set render target with both color and depth buffers for proper depth testing
                 _commandBuffer.SetRenderTarget(data.CommonRenderingTextureHandle, data.CameraDepthTextureHandle);
                 _commandBuffer.ClearRenderTarget(false, true, Color.clear);
@@ -820,6 +850,22 @@ namespace Live2D.Cubism.Rendering.URP
                     builder.UseTexture(maskTextureHandle, AccessFlags.ReadWrite);
                     passData.MaskTextureHandle = maskTextureHandle;
 
+                    // Outer Glow の対象となるオブジェクトを描くテクスチャを生成
+                    descriptor.name = "OuterGlowObjTexture";
+                    var OuterGlowObjTextureHandle = renderGraph.CreateTexture(descriptor);
+                    builder.UseTexture(OuterGlowObjTextureHandle, AccessFlags.ReadWrite);
+                    passData.OuterGlowObjTextureHandle = OuterGlowObjTextureHandle;
+
+                    // _OuterGlowObjTextureという名前でシェーダーにテクスチャを渡すように設定
+                    builder.SetGlobalTextureAfterPass(OuterGlowObjTextureHandle, Shader.PropertyToID("_OuterGlowObjTexture"));
+
+                    // 他のfeatureに属するパスでこのテクスチャを参照できるようにするため，FrameDataに登録
+                    OuterGlowTextureRef outerGlowTextureRef = frameData.GetOrCreate<OuterGlowTextureRef>();
+                    outerGlowTextureRef._texture = OuterGlowObjTextureHandle;
+
+                    // Outer Glow用のLayerのインデックスを設定
+                    passData.OuterGlowLayerIndex = _outerGlowLayerIndex;
+
                     // This sets the render target of the pass to the active color texture. Change it to your own render target as needed.
                     passData.CameraTextureHandle = resourceData.activeColorTexture;
                     builder.UseTexture(passData.CameraTextureHandle, AccessFlags.ReadWrite);
@@ -844,7 +890,8 @@ namespace Live2D.Cubism.Rendering.URP
         /// </summary>
         public override void Create()
         {
-            _mScriptablePass = new CubismRenderPass
+            // _outerGlowLayer が指定されている場合，指定されたレイヤーのインデックスを取得
+            _mScriptablePass = new CubismRenderPass(_outerGlowLayer != null ? _outerGlowLayer.LayerIndex : -1)
             {
                 // Configures where the render pass should be injected.
                 renderPassEvent = RenderPassEvent.BeforeRenderingTransparents
