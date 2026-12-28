@@ -335,6 +335,9 @@ public class BattleManager : MonoBehaviour
     {
         // 戦闘開始演出を行う
         await _battleStartPresentationManager.BattleStart();
+        
+        // 行動するキャラを光らせる
+        _characterQueue.Peek().EnableOuterGlow(); 
 
         // チュートリアル戦なら味方の出番が回ってきたときの演出を行う
         if (_isTutorial)
@@ -448,6 +451,8 @@ public class BattleManager : MonoBehaviour
     // ターン経過処理。敵味方関わらず、1人の行動が終わったら呼び出され、次の順番に回す
     async Task NextTurn()
     {
+        _characterQueue.Peek().DisableOuterGlow(); // 行動終了したキャラの光を消す
+        
         while (true)
         {
             // ターンの終了処理を行う
@@ -512,6 +517,7 @@ public class BattleManager : MonoBehaviour
             // 全敵の行動が終わるまでループする
             if (_characterQueue.Peek().BattleUnitType == BattleUnitType.Enemy)
             {
+                _characterQueue.Peek().EnableOuterGlow(); // 行動するキャラを光らせる
                 EnemyAction().Forget();
                 return;
             }
@@ -519,6 +525,8 @@ public class BattleManager : MonoBehaviour
             // プレイヤーの番になったらボタンを表示して入力待ちにする
             ButtunUISetActive(true);
             CancelButton.SetActive(true);
+            
+            _characterQueue.Peek().EnableOuterGlow(); // 行動するキャラを光らせる
 
             // ターン開始時のパッシブの発動
             if (_characterQueue.Peek().Passive.PassiveTiming == PassiveTiming.TurnStart)
