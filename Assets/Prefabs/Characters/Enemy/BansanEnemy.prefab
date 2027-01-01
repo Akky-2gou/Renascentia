@@ -637,6 +637,7 @@ GameObject:
   - component: {fileID: 2241837751448696679}
   - component: {fileID: 8295085997197733373}
   - component: {fileID: 2302071759417234759}
+  - component: {fileID: 8634033131405084859}
   m_Layer: 0
   m_Name: BansanEnemy
   m_TagString: Untagged
@@ -773,6 +774,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7759da04b6e08924f8fedaf1bf816d21, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PartsAbsoluteOrderController
+--- !u!114 &8634033131405084859
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 749130529908018651}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8ff8081870bf846c289b06673aa9e0e0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PartsManager
   _parts:
   - {fileID: 6267938912465680706}
   - {fileID: 724207713728261801}

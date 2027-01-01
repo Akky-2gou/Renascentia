@@ -576,4 +576,32 @@ public class CharacterStatus : MonoBehaviour, IPointerClickHandler, IPointerEnte
             _selfAndChildren[i].layer = _originalLayerIndex[i];
         }
     }
+
+    // ====================================================
+    // 選択可能な敵を示すエフェクトに関する処理
+    // ====================================================
+
+    /// <summary>
+    /// 選択可能な敵を示すエフェクトを有効にする
+    /// </summary>
+    public void EnableSelectableEnemyEffect()
+    {
+        // 敵なら点滅を開始
+        if (_battleUnitType == BattleUnitType.Enemy)
+        {
+            _animator.SetBool("BlinkBool", true);
+        }
+    }
+
+    /// <summary>
+    /// 選択可能な敵を示すエフェクトを無効にする
+    /// </summary>
+    public void DisableSelectableEnemyEffect()
+    {
+        // 敵なら点滅を止める
+        if (_battleUnitType == BattleUnitType.Enemy)
+        {
+            _animator.SetBool("BlinkBool", false);
+        }
+    }
 }
