@@ -869,6 +869,7 @@ GameObject:
   - component: {fileID: 8896076516131417484}
   - component: {fileID: 1668839554445786402}
   - component: {fileID: 5713087098282998618}
+  - component: {fileID: 1227914868008570430}
   m_Layer: 0
   m_Name: Maru
   m_TagString: Untagged
@@ -1005,6 +1006,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7759da04b6e08924f8fedaf1bf816d21, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PartsAbsoluteOrderController
+--- !u!114 &1227914868008570430
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8640719455133620165}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8ff8081870bf846c289b06673aa9e0e0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PartsManager
   _parts:
   - {fileID: 388652432111577952}
   - {fileID: 6933642830306257577}

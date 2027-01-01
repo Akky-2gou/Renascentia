@@ -3,32 +3,27 @@ using UnityEngine;
 
 /*
  * パーツの絶対的な順番（Order in Layer）を制御するスクリプト
+ * RequireComponent により，このスクリプトをアタッチすると PartsSpriteRendererManager もアタッチされる
  */
 
+[RequireComponent(typeof(PartsSpriteRendererManager))]
 public class PartsAbsoluteOrderController : MonoBehaviour
 {
-    [Header("パーツのリスト")]
-    [SerializeField] List<SpriteRenderer> _parts;
-
-    void Reset()
-    {
-        // 子からパーツを自動収集
-        if (_parts.Count == 0)
-        {
-            // すべての子オブジェクト（孫以降も含む）でSpriteRendererを持っているもののSpriteRendererを取得
-            Transform[] allChildren = GetComponentsInChildren<Transform>(false);
-            foreach (Transform child in allChildren)
-            {
-                SpriteRenderer sr = child.GetComponent<SpriteRenderer>();
-                if (sr != null) _parts.Add(sr);
-            }
-        }
-    } 
+    // パーツの SpriteRenderer を管理するマネージャー
+    private PartsSpriteRendererManager _partsManager;
 
     void Awake()
     {
+        // PartsSpriteRendererManager を取得
+        _partsManager = GetComponent<PartsSpriteRendererManager>();
+
+        if (_partsManager == null)
+        {
+            Debug.LogError("PartsAbsoluteOrderController: PartsSpriteRendererManagerが見つかりません．");
+        }
+
         // Order in Layerの昇順に並び変え
-        _parts.Sort((x, y) => x.sortingOrder.CompareTo(y.sortingOrder));
+        _partsManager.SortParts((x, y) => x.sortingOrder.CompareTo(y.sortingOrder));
     } 
 
     /// <summary>
@@ -39,7 +34,7 @@ public class PartsAbsoluteOrderController : MonoBehaviour
     {
         // 順番が下のものから順番を変更
         int order = lowestOrder;
-        foreach (SpriteRenderer sr in _parts)
+        foreach (SpriteRenderer sr in _partsManager.Parts)
         {
             sr.sortingOrder = order;
             order++;
@@ -56,9 +51,9 @@ public class PartsAbsoluteOrderController : MonoBehaviour
     {
         // 順番が上のものから順番を変更
         int order = highestOrder;
-        for (int i = _parts.Count - 1; i >= 0; i++)
+        for (int i = _partsManager.Parts.Count - 1; i >= 0; i++)
         {
-            _parts[i].sortingOrder = order;
+            _partsManager.Parts[i].sortingOrder = order;
             order--;
         }
 

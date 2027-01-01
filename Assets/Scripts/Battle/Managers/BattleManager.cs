@@ -548,6 +548,11 @@ public class BattleManager : MonoBehaviour
             character.OnClicked -= OnNormalAttackClicked;
             character.OnClicked -= OnSkillAttackClicked;
             character.SetHoverEnabled(false); // ターゲットアイコンの非表示
+            // 敵の点滅解除
+            if (character.BattleUnitType == BattleUnitType.Enemy)
+            {
+                character.DisableSelectableEnemyEffect();
+            }
         }
         // 戻り値のUniTaskを受け取らず「撃ち放し」にするために .Forget() をつける
         NormalAttack(defender).Forget(); 
@@ -634,6 +639,11 @@ public class BattleManager : MonoBehaviour
             character.OnClicked -= OnNormalAttackClicked;
             character.OnClicked -= OnSkillAttackClicked;
             character.SetHoverEnabled(false); // ターゲットアイコンの非表示
+            // 敵の点滅解除
+            if (character.BattleUnitType == BattleUnitType.Enemy)
+            {
+                character.DisableSelectableEnemyEffect();
+            }
         }
         CharacterStatus attacker = _characterQueue.Peek();
         SkillData skill = GetSkillByCost(attacker, _skillCost); // スキルの取得
@@ -756,6 +766,7 @@ public class BattleManager : MonoBehaviour
             {
                 character.OnClicked += OnNormalAttackClicked;
                 character.SetHoverEnabled(true); // ターゲットアイコンの表示
+                character.EnableSelectableEnemyEffect(); // 点滅の開始
             }
         }
 
@@ -821,6 +832,7 @@ public class BattleManager : MonoBehaviour
                     {
                         character.OnClicked += OnSkillAttackClicked; // 一旦、通常攻撃処理と同じにするが、実際は変更させる
                         character.SetHoverEnabled(true); // ターゲットアイコンの表示
+                        character.EnableSelectableEnemyEffect(); // 点滅の開始
                     }
                 }
                 break;
@@ -828,6 +840,11 @@ public class BattleManager : MonoBehaviour
             // 敵全体攻撃
             case SkillTargetType.AllEnemies:
                 ShowAllTargetsAndConfirm(GetAliveCharacters(BattleUnitType.Enemy), skill);
+                // 全ての敵を点滅させる
+                foreach (CharacterStatus enemy in GetAliveCharacters(BattleUnitType.Enemy))
+                {
+                    enemy.EnableSelectableEnemyEffect();
+                }
                 break;
 
             // 味方単体
@@ -907,6 +924,11 @@ public class BattleManager : MonoBehaviour
             {
                 t.OnClicked -= handler;
                 t.HideTargetMark();
+                // 敵の点滅解除
+                if (t.BattleUnitType == BattleUnitType.Enemy)
+                {
+                    t.DisableSelectableEnemyEffect();
+                }
             }
             _allTargets = null;
             _allTargetsHandler = null;
@@ -956,6 +978,11 @@ public class BattleManager : MonoBehaviour
             character.OnClicked -= OnNormalAttackClicked;
             character.OnClicked -= OnSkillAttackClicked;
             character.SetHoverEnabled(false); // ターゲットアイコンの非表示
+            // 敵の点滅解除
+            if (character.BattleUnitType == BattleUnitType.Enemy)
+            {
+                character.DisableSelectableEnemyEffect();
+            }
         }
 
         // 全体対象スキルの選択中だった場合

@@ -648,6 +648,7 @@ GameObject:
   - component: {fileID: 5762206384349656830}
   - component: {fileID: 1866099987137624356}
   - component: {fileID: 6084603957001655993}
+  - component: {fileID: 1234851894187177183}
   m_Layer: 0
   m_Name: Kagami
   m_TagString: Untagged
@@ -784,6 +785,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7759da04b6e08924f8fedaf1bf816d21, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PartsAbsoluteOrderController
+--- !u!114 &1234851894187177183
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6561379725303991213}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8ff8081870bf846c289b06673aa9e0e0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PartsManager
   _parts:
   - {fileID: 4328510094932134233}
   - {fileID: 3698631539334023194}
